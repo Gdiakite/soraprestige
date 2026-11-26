@@ -1,6 +1,6 @@
 # SoraPrestige
 
-Site de SoraPrestige : jets privés, yachts, clubs sportifs, personnalités, événements, hôtels et services à la carte.
+Site de SoraPrestige : jets privés, yachts, voitures de luxe, clubs sportifs, personnalités, événements, hôtels et services à la carte.
 
 En ligne sur **https://soraprestige.com** (hébergé par GitHub Pages, domaine chez IONOS).
 
@@ -20,8 +20,8 @@ Le site est statique : aucune dépendance, aucune compilation. Toute modificatio
 
 ## Modules de la page
 
-- **Formulaire de demande** : sept types de demande (dont Visa), champs obligatoires vérifiés, dates au format calendrier, devise du devis, précisions libres. Il prépare un message et l'ouvre dans WhatsApp ou dans la messagerie du visiteur ; rien n'est envoyé à un serveur. Le brouillon est gardé dans le navigateur du visiteur.
-- **Carrousel des univers** (`#univers`) : 8 diapositives (Jets, Yachts, Clubs, Personnalités, Événements, Hôtels, Services, Visas) qui défilent horizontalement : flèches, onglets, clavier, doigt ou glisser à la souris. Les liens `#jets`, `#visas`… ouvrent la bonne diapositive.
+- **Formulaire de demande** : huit types de demande (dont Voiture de luxe et Visa), champs obligatoires vérifiés, dates au format calendrier, devise du devis, précisions libres. Il prépare un message et l'ouvre dans WhatsApp ou dans la messagerie du visiteur ; rien n'est envoyé à un serveur. Le brouillon est gardé dans le navigateur du visiteur.
+- **Carrousel des univers** (`#univers`) : 9 diapositives (Jets, Yachts, Voitures, Clubs, Personnalités, Événements, Hôtels, Services, Visas) qui défilent horizontalement : flèches, onglets, clavier, doigt ou glisser à la souris. Les liens `#jets`, `#visas`… ouvrent la bonne diapositive.
 - **Destinations** (`#destinations`) : deux bandeaux qui défilent en sens opposés (pause au survol).
 - **Estimateur de vol** (`#estimation`) : distance et durée de vol indicatives entre deux villes de la liste, pour un jet léger, intermédiaire et long-courrier, avec le type conseillé. Le bouton « Demander ce vol » pré-remplit le formulaire.
 - Menu adapté au mobile, bouton WhatsApp flottant, retour en haut de page, lien actif dans le menu, apparition progressive des sections (désactivée si le visiteur a demandé moins d'animations).

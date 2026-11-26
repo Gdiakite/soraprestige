@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoraPrestige — Jets privés, yachts, clubs sportifs, personnalités et événements</title>
-<meta name="description" content="SoraPrestige organise sur mesure vos vols en jet privé, locations de yachts, déplacements de clubs sportifs, voyages de personnalités, événements et hôtels entre l'Afrique, l'Europe et le Moyen-Orient.">
+<title>SoraPrestige — Jets privés, yachts, voitures de luxe, clubs sportifs et événements</title>
+<meta name="description" content="SoraPrestige organise sur mesure vos vols en jet privé, locations de yachts et de voitures de luxe, déplacements de clubs sportifs, voyages de personnalités, événements et hôtels entre l'Afrique, l'Europe et le Moyen-Orient.">
 <meta name="theme-color" content="#F3EEE4">
 <link rel="canonical" href="https://soraprestige.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="SoraPrestige">
 <meta property="og:title" content="SoraPrestige — Le voyage d'exception, organisé pour vous">
-<meta property="og:description" content="Jets privés, yachts, clubs sportifs, personnalités, événements et hôtels entre l'Afrique, l'Europe et le Moyen-Orient.">
+<meta property="og:description" content="Jets privés, yachts, voitures de luxe, clubs sportifs, personnalités, événements et hôtels entre l'Afrique, l'Europe et le Moyen-Orient.">
 <meta property="og:url" content="https://soraprestige.com/">
 <meta property="og:image" content="https://soraprestige.com/images/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -123,7 +123,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .wordmark { font: 500 28px/1 var(--serif); letter-spacing: -0.01em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .wordmark em { color: var(--bronze); }
 .nav { display: flex; align-items: center; gap: 4px 28px; }
-.nav a:not(.btn) { font-size: 14.5px; letter-spacing: .02em; text-decoration: none; padding: 10px 0; position: relative; }
+.nav a:not(.btn) { font-size: 14.5px; letter-spacing: .02em; text-decoration: none; padding: 10px 0; position: relative; white-space: nowrap; }
 .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
 .nav a:not(.btn):hover::after, .nav a.is-active::after { transform: scaleX(1); }
 .nav .btn { min-height: 44px; padding: 0 20px; font-size: 14px; }
@@ -132,7 +132,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .burger .i-close { display: none; }
 .burger[aria-expanded="true"] .i-open { display: none; }
 .burger[aria-expanded="true"] .i-close { display: block; }
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .burger { display: inline-flex; }
   .nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px clamp(16px, 4vw, 48px) 28px; background: var(--paper); border-bottom: 1px solid var(--ink); max-height: calc(100vh - var(--header-h)); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
   .nav.is-open { opacity: 1; visibility: visible; transform: none; }
@@ -457,6 +457,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="#jets">Jets</a>
       <a href="#yachts">Yachts</a>
+      <a href="#voitures">Voitures</a>
       <a href="#clubs">Clubs sportifs</a>
       <a href="#vip">Personnalités</a>
       <a href="#evenements">Événements</a>
@@ -477,7 +478,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       <div class="hero-copy">
         <p class="kicker"><b>N° 01</b> Voyages sur mesure</p>
         <h1 class="display">Le voyage d'exception, <em>organisé pour vous.</em></h1>
-        <p class="lead">Jets privés, yachts, déplacements de clubs, voyages de personnalités et transport d'événements. Une seule équipe prépare chaque détail, du départ à l'arrivée.</p>
+        <p class="lead">Jets privés, yachts, voitures de luxe, déplacements de clubs, voyages de personnalités et transport d'événements. Une seule équipe prépare chaque détail, du départ à l'arrivée.</p>
         <div class="hero-actions">
           <a class="btn btn--gold" href="#demande">Demander un devis <span aria-hidden="true">→</span></a>
           <a class="btn btn--outline" href="#estimation">Estimer un vol</a>
@@ -526,15 +527,15 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
   </div>
 </section>
 
-<!-- UNIVERS : carrousel horizontal (remplace les sections 01 à 08) -->
+<!-- UNIVERS : carrousel horizontal (remplace les sections 01 à 09) -->
 <section class="band" id="univers" aria-labelledby="univers-titre">
   <div class="wrap u-head reveal">
     <div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px">
-      <p class="kicker"><b>Nos univers</b> Huit façons de voyager</p>
+      <p class="kicker"><b>Nos univers</b> Neuf façons de voyager</p>
       <h2 class="title" id="univers-titre">Tout le voyage, <em>une seule adresse.</em></h2>
     </div>
     <div class="u-ctrl">
-      <span class="u-count" id="u-count" aria-live="polite">01 / 08</span>
+      <span class="u-count" id="u-count" aria-live="polite">01 / 09</span>
       <button class="u-btn" type="button" id="u-prev" aria-label="Univers précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg></button>
       <button class="u-btn" type="button" id="u-next" aria-label="Univers suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
@@ -543,12 +544,13 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     <div class="u-tabs" role="tablist" aria-label="Choisir un univers">
       <button class="u-tab" type="button" role="tab" data-slide="0"><b>01</b> Jets</button>
       <button class="u-tab" type="button" role="tab" data-slide="1"><b>02</b> Yachts</button>
-      <button class="u-tab" type="button" role="tab" data-slide="2"><b>03</b> Clubs</button>
-      <button class="u-tab" type="button" role="tab" data-slide="3"><b>04</b> Personnalités</button>
-      <button class="u-tab" type="button" role="tab" data-slide="4"><b>05</b> Événements</button>
-      <button class="u-tab" type="button" role="tab" data-slide="5"><b>06</b> Hôtels</button>
-      <button class="u-tab" type="button" role="tab" data-slide="6"><b>07</b> Services</button>
-      <button class="u-tab" type="button" role="tab" data-slide="7"><b>08</b> Visas</button>
+      <button class="u-tab" type="button" role="tab" data-slide="2"><b>03</b> Voitures</button>
+      <button class="u-tab" type="button" role="tab" data-slide="3"><b>04</b> Clubs</button>
+      <button class="u-tab" type="button" role="tab" data-slide="4"><b>05</b> Personnalités</button>
+      <button class="u-tab" type="button" role="tab" data-slide="5"><b>06</b> Événements</button>
+      <button class="u-tab" type="button" role="tab" data-slide="6"><b>07</b> Hôtels</button>
+      <button class="u-tab" type="button" role="tab" data-slide="7"><b>08</b> Services</button>
+      <button class="u-tab" type="button" role="tab" data-slide="8"><b>09</b> Visas</button>
     </div>
   </div>
 
@@ -587,10 +589,32 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
     </article>
 
-    <article class="slide" id="clubs" aria-label="03 Clubs sportifs">
+    <article class="slide" id="voitures" aria-label="03 Voitures de luxe">
+      <div class="slide-side night">
+        <span class="slide-n">03</span>
+        <table class="spec">
+          <thead><tr><th scope="col">Catégorie</th><th scope="col">Tarif</th></tr></thead>
+          <tbody>
+            <tr><td>Berline de prestige<small>Rendez-vous d'affaires, transferts</small></td><td>Sur devis</td></tr>
+            <tr><td>SUV de luxe<small>Famille, bagages, longues routes</small></td><td>Sur devis</td></tr>
+            <tr><td>Sportive et cabriolet<small>Week-end, côte, plaisir de conduire</small></td><td>Sur devis</td></tr>
+            <tr><td>Van VIP<small>Groupes, délégations, équipes</small></td><td>Sur devis</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-body">
+        <p class="kicker"><b>03</b> Voitures de luxe</p>
+        <h3 class="slide-t">La route aussi <em>mérite le meilleur.</em></h3>
+        <p class="slide-lead">Berline, SUV, sportive ou van : choisissez le véhicule, avec ou sans chauffeur, pour quelques heures ou plusieurs semaines. Nous le livrons à l'aéroport, à l'hôtel ou à votre adresse.</p>
+        <ul class="slide-list"><li>Avec ou sans chauffeur</li><li>Location à l'heure, au jour, à la semaine</li><li>Livraison et reprise sur place</li><li>Modèle précis sur demande</li><li>Chauffeur bilingue</li><li>Assurance et caution précisées au devis</li></ul>
+        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="car">Louer une voiture <span>→</span></a></div>
+      </div>
+    </article>
+
+    <article class="slide" id="clubs" aria-label="04 Clubs sportifs">
       <div class="slide-side photo photo--graded"><img src="images/clubs.jpg" alt="Terrain de football éclairé par les projecteurs, de nuit" width="2000" height="1330" loading="lazy" decoding="async" draggable="false"></div>
       <div class="slide-body">
-        <p class="kicker"><b>03</b> Clubs sportifs</p>
+        <p class="kicker"><b>04</b> Clubs sportifs</p>
         <h3 class="slide-t">Votre équipe arrive <em>prête à jouer.</em></h3>
         <p class="slide-lead">Clubs, fédérations et sélections : déplacements de match, de stage et de tournoi, pour les joueurs, le staff et le matériel.</p>
         <ul class="slide-list"><li>Vols d'équipe</li><li>Hébergement groupé</li><li>Matériel et bagages</li><li>Coordinateur dédié</li><li>Bus et transferts</li><li>Stages et entraînements</li><li>Visas de groupe</li><li>Dirigeants et supporters</li></ul>
@@ -598,10 +622,10 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
     </article>
 
-    <article class="slide" id="vip" aria-label="04 Personnalités et stars">
+    <article class="slide" id="vip" aria-label="05 Personnalités et stars">
       <div class="slide-side photo"><img src="images/vip.jpg" alt="Berline Mercedes noire avec chauffeur" width="1600" height="1066" loading="lazy" decoding="async" draggable="false" style="object-position: 40% 70%"></div>
       <div class="slide-body">
-        <p class="kicker"><b>04</b> Personnalités et stars</p>
+        <p class="kicker"><b>05</b> Personnalités et stars</p>
         <h3 class="slide-t">Discrétion totale, <em>service complet.</em></h3>
         <p class="slide-lead">Artistes, sportifs, dirigeants et personnalités publiques : chaque voyage est préparé en toute confidentialité, avec votre entourage et votre agenda.</p>
         <ul class="slide-list"><li>Accord de confidentialité</li><li>Accueil VIP et passage accéléré</li><li>Chauffeur et sécurité rapprochée</li><li>Réservations sous un autre nom</li><li>Tournées sur plusieurs villes</li><li>Assistant sur place</li></ul>
@@ -609,10 +633,10 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
     </article>
 
-    <article class="slide" id="evenements" aria-label="05 Événements et chauffeurs">
+    <article class="slide" id="evenements" aria-label="06 Événements et chauffeurs">
       <div class="slide-side photo"><img src="images/evenement.jpg" alt="Longue table de gala dressée avec bougies et fleurs" width="1600" height="1066" loading="lazy" decoding="async" draggable="false"></div>
       <div class="slide-body">
-        <p class="kicker"><b>05</b> Événements et chauffeurs</p>
+        <p class="kicker"><b>06</b> Événements et chauffeurs</p>
         <h3 class="slide-t">Vos invités sont attendus, <em>jamais en attente.</em></h3>
         <p class="slide-lead">Sommets, compétitions, concerts, mariages et cérémonies privées : tous les déplacements de l'événement, de l'aéroport à la dernière voiture du soir.</p>
         <ul class="slide-list"><li>Chauffeurs privés</li><li>Accueil des invités</li><li>Coordination sur place</li><li>Navettes</li><li>Lieux et réceptions</li><li>Protocole et délégations</li><li>Conciergerie</li><li>Véhicules à vos couleurs</li></ul>
@@ -620,10 +644,10 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
     </article>
 
-    <article class="slide" id="hotels" aria-label="06 Hôtels et villas">
+    <article class="slide" id="hotels" aria-label="07 Hôtels et villas">
       <div class="slide-side photo"><img src="images/hotel.jpg" alt="Suite d'hôtel avec bain et vue sur la ville" width="1600" height="1066" loading="lazy" decoding="async" draggable="false"></div>
       <div class="slide-body">
-        <p class="kicker"><b>06</b> Hôtels et villas</p>
+        <p class="kicker"><b>07</b> Hôtels et villas</p>
         <h3 class="slide-t">Une adresse <em>à la hauteur du voyage.</em></h3>
         <p class="slide-lead">Votre hébergement réservé en même temps que votre jet, votre yacht ou votre événement : une seule organisation, une seule facture.</p>
         <ul class="slide-list"><li>Hôtels et palaces</li><li>Villas et appartements</li><li>Réservations de groupe</li><li>Demandes particulières</li><li>Séminaires et réunions</li><li>Longs séjours</li></ul>
@@ -631,18 +655,17 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
     </article>
 
-    <article class="slide" id="services" aria-label="07 Services à la carte">
+    <article class="slide" id="services" aria-label="08 Services à la carte">
       <div class="slide-side night slide-type">
-        <span class="slide-n">07</span>
+        <span class="slide-n">08</span>
         <p class="slide-big">à la <em>carte.</em></p>
         <p class="muted">Ajoutez-les à votre demande : nous les coordonnons avec le reste du voyage.</p>
       </div>
       <div class="slide-body">
-        <p class="kicker"><b>07</b> Services à la carte</p>
+        <p class="kicker"><b>08</b> Services à la carte</p>
         <h3 class="slide-t">Tout ce qui <em>entoure le voyage.</em></h3>
         <ul class="slide-list slide-list--desc">
           <li><b>Hélicoptère</b> Transferts rapides vers les sites difficiles d'accès</li>
-          <li><b>Voitures de luxe</b> Avec ou sans chauffeur, livrées sur place</li>
           <li><b>Accueil aéroport</b> Agent, passage accéléré, salon privé</li>
           <li><b>Sécurité</b> Agents de protection et véhicules adaptés</li>
           <li><b>Animaux à bord</b> Vols et hôtels qui les acceptent</li>
@@ -654,9 +677,9 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
     </article>
 
-    <article class="slide" id="visas" aria-label="08 Visas et formalités">
+    <article class="slide" id="visas" aria-label="09 Visas et formalités">
       <div class="slide-side night slide-type">
-        <span class="slide-n">08</span>
+        <span class="slide-n">09</span>
         <p class="kicker" style="color: var(--night-text)">Documents souvent demandés</p>
         <ul class="dashlist">
           <li>Passeport valide plusieurs mois après le retour</li>
@@ -669,7 +692,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <p class="slide-fine">Liste indicative : elle varie selon le pays, la nationalité et le motif. La décision appartient aux autorités du pays de destination ; les frais consulaires sont indiqués à part dans le devis.</p>
       </div>
       <div class="slide-body">
-        <p class="kicker"><b>08</b> Visas et formalités</p>
+        <p class="kicker"><b>09</b> Visas et formalités</p>
         <h3 class="slide-t">Partez l'esprit tranquille, <em>dossier en règle.</em></h3>
         <p class="slide-lead">Nous préparons vos formalités en même temps que le voyage, pour vous, votre entourage ou toute une équipe.</p>
         <ul class="slide-list"><li>Conditions d'entrée vérifiées</li><li>Liste des pièces et relecture</li><li>Rendez-vous consulat</li><li>Visas électroniques</li><li>Visas de groupe</li><li>Suivi de la demande</li></ul>
@@ -824,6 +847,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <h2 id="f-services">Services</h2>
         <a href="#jets">Jets privés</a>
         <a href="#yachts">Yachts et catamarans</a>
+        <a href="#voitures">Voitures de luxe</a>
         <a href="#clubs">Clubs sportifs</a>
         <a href="#vip">Personnalités</a>
         <a href="#evenements">Événements</a>
@@ -1099,13 +1123,14 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
   var defs = [
     { id: 'jet', label: 'Jet privé', options: ['Aller simple', 'Aller-retour', 'Multi-étapes'], fields: [['Départ', 'Ex. Abidjan', 'text', 1], ['Arrivée', 'Ex. Paris', 'text', 1], ['Date', '', 'date', 1], ['Passagers', 'Nombre', 'number']] },
     { id: 'yacht', label: 'Yacht', options: ['Yacht charter', 'Sortie de pêche', 'Croisière à la journée', 'Réception à bord'], fields: [['Zone de navigation', 'Ex. Méditerranée', 'text', 1], ['Embarquement', '', 'date', 1], ['Durée', 'Nombre de jours', 'number'], ['Invités', 'Nombre', 'number']] },
+    { id: 'car', label: 'Voiture de luxe', options: ['Avec chauffeur', 'Sans chauffeur'], fields: [['Ville de prise en charge', 'Ex. Abidjan', 'text', 1], ['Début de location', '', 'date', 1], ['Fin de location', '', 'date', 0, 'Début de location'], ['Véhicule souhaité', 'Ex. berline, SUV, modèle précis', 'text']] },
     { id: 'club', label: 'Club sportif', fields: [['Club ou fédération', 'Nom', 'text', 1], ['Trajet', 'Départ – arrivée', 'text', 1], ['Date aller', '', 'date', 1], ['Date retour', '', 'date', 0, 'Date aller'], ['Taille du groupe', 'Joueurs et staff', 'number']] },
     { id: 'vip', label: 'Personnalité', fields: [['Destination', 'Ville ou pays', 'text', 1], ['Date de départ', '', 'date', 1], ['Date de retour', '', 'date', 0, 'Date de départ'], ['Personnes', 'Vous et votre entourage', 'number'], ['Services souhaités', 'Jet, sécurité, chauffeur…', 'text']] },
     { id: 'event', label: 'Événement', fields: [["Type d'événement", 'Ex. sommet, concert, mariage', 'text', 1], ['Ville', "Lieu de l'événement", 'text', 1], ['Date de début', '', 'date', 1], ['Date de fin', '', 'date', 0, 'Date de début'], ['Invités à transporter', 'Nombre', 'number']] },
     { id: 'hotel', label: 'Hôtel', options: ['Hôtel', 'Villa ou appartement'], fields: [['Destination', 'Ville ou pays', 'text', 1], ['Arrivée', '', 'date', 1], ['Départ', '', 'date', 0, 'Arrivée'], ['Voyageurs', 'Nombre de personnes', 'number']] },
     { id: 'visa', label: 'Visa', options: ['Tourisme', 'Affaires', 'Événement ou sport', 'Visite familiale'], fields: [['Nationalité', 'Ex. ivoirienne', 'text', 1], ['Pays de destination', 'Ex. France (Schengen)', 'text', 1], ['Date de départ', '', 'date', 1], ['Date de retour', '', 'date', 0, 'Date de départ'], ['Personnes', 'Nombre de demandeurs', 'number']] }
   ];
-  var places = { 'jet:Départ': 1, 'jet:Arrivée': 1, 'yacht:Zone de navigation': 1, 'vip:Destination': 1, 'event:Ville': 1, 'hotel:Destination': 1 };
+  var places = { 'jet:Départ': 1, 'jet:Arrivée': 1, 'yacht:Zone de navigation': 1, 'car:Ville de prise en charge': 1, 'vip:Destination': 1, 'event:Ville': 1, 'hotel:Destination': 1 };
   var currencies = [['EUR', 'EUR · Euro'], ['USD', 'USD · Dollar américain'], ['GBP', 'GBP · Livre sterling'], ['XOF', 'XOF · Franc CFA (UEMOA)'], ['XAF', 'XAF · Franc CFA (CEMAC)'], ['AED', 'AED · Dirham des Émirats']];
   var state = { tab: 'jet', opts: {}, vals: {}, nom: '', contact: '', devise: 'EUR', details: '' };
   try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && typeof saved === 'object') { for (var key in state) { if (saved[key] !== undefined) { state[key] = saved[key]; } } } } catch (e) { /* stockage indisponible */ }
