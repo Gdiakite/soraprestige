@@ -18,6 +18,7 @@ Le site est statique : aucune dépendance, aucune compilation. Toute modificatio
 | `robots.txt`, `sitemap.xml` | Référencement dans les moteurs de recherche |
 | `CNAME` | Domaine personnalisé pour GitHub Pages (ne pas supprimer) |
 | `jets-prives.html`, `location-yacht.html`, `voitures-de-luxe.html` | Pages de service : catégories et exemples de modèles, trajets, destinations ou villes, déroulé, FAQ. Leurs liens `./?demande=…#demande` ouvrent le formulaire de l'accueil déjà rempli (paramètres `demande`, `formule`, `de`, `a`, `zone`, `ville`, `vehicule`) |
+| `en/` | Version anglaise : `index.html` (formulaire en anglais ; les demandes arrivent en français dans l'espace privé avec la mention « Langue du client : Anglais »), `private-jet.html`, `yacht-charter.html`, `luxury-car-rental.html`, `privacy.html`. Le script du formulaire anglais est une copie traduite de celui de l'accueil : une modification du formulaire doit être faite dans les deux |
 | `pages.css` | Styles communs aux pages de service |
 | `espace.html` | Espace privé (mot de passe) : liste des demandes de devis, statuts, notes. Non référencé par les moteurs de recherche |
 | `google-apps-script/` | Script qui enregistre les demandes dans Google Sheets et envoie l'alerte e-mail, avec son guide d'installation |
