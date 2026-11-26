@@ -192,8 +192,15 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .fields { display: grid; gap: 18px 16px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
-.field label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.field label, .field-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .field label b { color: var(--bronze); font-weight: 500; }
+.pills--plain .pill { border-radius: 0; font-size: 14px; min-width: 88px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sent { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid var(--ok); }
+.sent:focus { outline: none; }
+.sent strong { font: 400 24px/1.2 var(--serif); }
+.sent p { color: var(--muted); font-size: 15px; }
+.btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
 .input { height: 48px; width: 100%; padding: 0 2px; border: 0; border-bottom: 1px solid var(--ink-2); border-radius: 0; background: transparent; color: var(--ink); font: 400 17px var(--sans); transition: border-color .2s ease; -webkit-appearance: none; appearance: none; }
 select.input { padding-right: 24px; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 12px) 22px, calc(100% - 7px) 22px; background-size: 5px 5px; background-repeat: no-repeat; }
 textarea.input { height: auto; min-height: 84px; padding: 10px 2px; resize: vertical; border: 1px solid var(--line); padding: 12px; }
@@ -522,7 +529,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       </div>
       <datalist id="sora-lieux"></datalist>
       <form class="form" id="sora-form" novalidate></form>
-      <p class="note">Vos informations restent confidentielles et ne sont enregistrées que dans votre navigateur. <a href="confidentialite.html">En savoir plus</a></p>
+      <p class="note">Vos informations restent confidentielles et servent uniquement à répondre à votre demande. <a href="confidentialite.html">En savoir plus</a></p>
     </div>
   </div>
 </section>
@@ -816,7 +823,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       <details><summary>L'estimation de durée de vol est&#8208;elle fiable ?</summary><p>Elle donne un ordre de grandeur calculé à partir de la distance entre les deux villes et de la vitesse moyenne de chaque type d'appareil. La durée réelle dépend de l'appareil choisi, des vents et des éventuelles escales : elle figure dans votre devis.</p></details>
       <details><summary>Pouvez&#8208;vous garantir l'obtention d'un visa ?</summary><p>Non, et personne ne le peut : la décision appartient aux autorités du pays de destination. Notre rôle est de vous indiquer les bonnes conditions, de constituer un dossier complet et de le déposer dans les temps, ce qui évite la plupart des refus et des retards.</p></details>
       <details><summary>Quels moyens de paiement acceptez&#8208;vous ?</summary><p>Carte bancaire (Visa, Mastercard).</p></details>
-      <details><summary>Mes informations restent&#8208;elles confidentielles ?</summary><p>Oui. Vos informations servent uniquement à organiser votre voyage, et un accord de confidentialité peut être signé sur demande. Le formulaire de ce site n'envoie rien à un serveur : il prépare un message que vous envoyez vous-même. Voir notre <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
+      <details><summary>Mes informations restent&#8208;elles confidentielles ?</summary><p>Oui. Vos informations servent uniquement à organiser votre voyage, et un accord de confidentialité peut être signé sur demande. Elles ne nous parviennent que lorsque vous cliquez sur un bouton d'envoi du formulaire. Voir notre <a href="confidentialite.html">politique de confidentialité</a>.</p></details>
       <details><summary>Dans quels pays intervenez&#8208;vous ?</summary><p>En Afrique, en Europe et au Moyen-Orient. Consultez nos <a href="#destinations">destinations</a> ; les autres destinations sont étudiées sur demande.</p></details>
     </div>
   </div>
@@ -897,6 +904,10 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
   var WHATSAPP = '33758954783';
   var EMAIL = 'contact@soraprestige.com';
   var STORE = 'sora-demande-v2';
+  /* Adresse « /exec » de l'application Google Apps Script qui enregistre chaque demande
+     dans Google Sheets et vous envoie un e-mail (voir google-apps-script/LISEZMOI.md).
+     Laissée vide, le formulaire propose seulement WhatsApp et e-mail, comme avant. */
+  var ENDPOINT = '';
 
   /* Villes : nom affiché, latitude, longitude (liste de suggestions et estimateur). */
   var CITIES = [
@@ -1132,7 +1143,15 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
   ];
   var places = { 'jet:Départ': 1, 'jet:Arrivée': 1, 'yacht:Zone de navigation': 1, 'car:Ville de prise en charge': 1, 'vip:Destination': 1, 'event:Ville': 1, 'hotel:Destination': 1 };
   var currencies = [['EUR', 'EUR · Euro'], ['USD', 'USD · Dollar américain'], ['GBP', 'GBP · Livre sterling'], ['XOF', 'XOF · Franc CFA (UEMOA)'], ['XAF', 'XAF · Franc CFA (CEMAC)'], ['AED', 'AED · Dirham des Émirats']];
-  var state = { tab: 'jet', opts: {}, vals: {}, nom: '', contact: '', devise: 'EUR', details: '' };
+  var MOMENTS = ['Dès que possible', 'Le matin (9 h – 12 h)', "L'après-midi (14 h – 18 h)", 'Le soir (18 h – 20 h)'];
+  var state = { tab: 'jet', opts: {}, vals: {}, nom: '', contact: '', rappel: 'Non', tel: '', moment: MOMENTS[0], devise: 'EUR', details: '' };
+  var sentRef = '', sending = false, failed = false;
+  function newRef() {
+    var d = new Date(), a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = '';
+    for (var i = 0; i < 4; i++) { r += a.charAt(Math.floor(Math.random() * a.length)); }
+    return 'SP-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + r;
+  }
+  var pendingRef = newRef();
   try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && typeof saved === 'object') { for (var key in state) { if (saved[key] !== undefined) { state[key] = saved[key]; } } } } catch (e) { /* stockage indisponible */ }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* stockage indisponible */ } }
 
@@ -1158,12 +1177,15 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     lines.push('');
     if (state.nom) { lines.push('Nom : ' + state.nom); }
     if (state.contact) { lines.push('Contact : ' + state.contact); }
+    if (state.rappel === 'Oui') { lines.push('Rappel souhaité : oui, au ' + state.tel + ' (' + state.moment + ')'); }
+    if (ENDPOINT) { lines.push('Référence : ' + (sentRef || pendingRef)); }
     return lines.join('\n');
   }
   function updateLinks() {
     var msg = message();
-    $('[data-send="wa"]', root).href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-    $('[data-send="mail"]', root).href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Demande ' + active().label + ' — SoraPrestige') + '&body=' + encodeURIComponent(msg);
+    var wa = $('[data-send="wa"]', root), mail = $('[data-send="mail"]', root);
+    if (wa) { wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg); }
+    if (mail) { mail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Demande ' + active().label + ' — SoraPrestige') + '&body=' + encodeURIComponent(msg); }
   }
   function validContact(v) { v = String(v).trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/\D/g, '').length >= 8; }
   function validate() {
@@ -1171,6 +1193,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     fieldsOf(d).forEach(function (f, i) { if (f[3] && !String(state.vals[d.id + ':' + f[0]] || '').trim()) { bad.push('req-' + d.id + '-' + i); } });
     if (!state.nom.trim()) { bad.push('req-nom'); }
     if (!validContact(state.contact)) { bad.push('req-contact'); }
+    if (state.rappel === 'Oui' && String(state.tel).replace(/\D/g, '').length < 8) { bad.push('req-tel'); }
     $$('.input', root).forEach(function (el) { el.setAttribute('aria-invalid', String(bad.indexOf(el.id) >= 0)); });
     return bad;
   }
@@ -1205,23 +1228,83 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     });
     h += field('req-nom', 'Nom complet', input('req-nom', '@nom', state.nom, 'Votre nom', 'text', ' autocomplete="name" required'), true);
     h += field('req-contact', 'E-mail ou téléphone', input('req-contact', '@contact', state.contact, 'Pour vous recontacter', 'text', ' autocomplete="email" required'), true);
+    h += '<div class="field field--full"><span class="field-label" id="rappel-l">Souhaitez-vous être rappelé par un conseiller&nbsp;?</span><div class="pills pills--plain" role="group" aria-labelledby="rappel-l">' +
+      ['Oui', 'Non'].map(function (o) { return '<button class="pill" type="button" data-rappel="' + o + '" aria-pressed="' + (state.rappel === o) + '">' + o + '</button>'; }).join('') + '</div></div>';
+    if (state.rappel === 'Oui') {
+      h += field('req-tel', 'Numéro à rappeler', input('req-tel', '@tel', state.tel, 'Avec l\'indicatif, ex. +225…', 'tel', ' autocomplete="tel" required'), true);
+      h += field('req-moment', 'Moment préféré', '<select class="input" id="req-moment" data-key="@moment">' + MOMENTS.map(function (m) { return '<option' + (m === state.moment ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select>');
+    }
     var opts = currencies.map(function (cu) { return '<option value="' + cu[0] + '"' + (cu[0] === state.devise ? ' selected' : '') + '>' + esc(cu[1]) + '</option>'; }).join('');
     h += field('req-devise', 'Devise du devis', '<select class="input" id="req-devise" data-key="@devise">' + opts + '</select>');
     h += field('req-details', 'Précisions (facultatif)', '<textarea class="input" id="req-details" data-key="@details" rows="3" placeholder="Horaires souhaités, bagages, services à ajouter…">' + esc(state.details) + '</textarea>', false, true);
     h += '</div>';
-    h += '<p class="form-error" id="form-error" role="alert"></p><p class="form-ok" id="form-ok" role="status"></p>';
-    h += '<div class="send"><a class="btn btn--gold" data-send="wa" href="#" target="_blank" rel="noopener">Envoyer par WhatsApp</a>' +
-      '<a class="btn btn--outline" data-send="mail" href="#">Envoyer par e-mail</a></div>';
+    h += '<label class="hp" aria-hidden="true">Site web <input type="text" id="req-website" tabindex="-1" autocomplete="off"></label>';
+    h += '<p class="form-error" id="form-error" role="alert">' + (failed ? 'L\'envoi n\'a pas abouti. Envoyez votre demande par WhatsApp ou par e-mail : elle nous parviendra directement.' : '') + '</p><p class="form-ok" id="form-ok" role="status"></p>';
+    if (sentRef) {
+      h += '<div class="sent" tabindex="-1" id="form-sent"><strong>Demande bien reçue.</strong><p>Référence ' + esc(sentRef) + '. Un conseiller ' + (state.rappel === 'Oui' ? 'vous rappelle au ' + esc(state.tel) + ' (' + esc(state.moment.charAt(0).toLowerCase() + state.moment.slice(1)) + ')' : 'vous répond rapidement') + ' avec une proposition chiffrée. Vous pouvez aussi poursuivre l\'échange sur WhatsApp.</p>' +
+        '<div class="send"><a class="btn btn--gold" data-send="wa" href="#" target="_blank" rel="noopener">Continuer sur WhatsApp</a><button class="btn btn--outline" type="button" data-reset>Nouvelle demande</button></div></div>';
+    } else if (ENDPOINT && !failed) {
+      h += '<div class="send"><button class="btn btn--gold" type="button" data-submit' + (sending ? ' aria-busy="true"' : '') + '>' + (sending ? 'Envoi en cours…' : 'Envoyer ma demande') + '</button>' +
+        '<a class="btn btn--outline" data-send="wa" href="#" target="_blank" rel="noopener">Envoyer par WhatsApp</a></div>';
+    } else {
+      h += '<div class="send"><a class="btn btn--gold" data-send="wa" href="#" target="_blank" rel="noopener">Envoyer par WhatsApp</a>' +
+        '<a class="btn btn--outline" data-send="mail" href="#">Envoyer par e-mail</a></div>';
+    }
     h += '<button type="button" class="note" data-reset style="background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; align-self: flex-start; font-family: inherit">Effacer le formulaire</button>';
     root.innerHTML = h;
     updateLinks();
+  }
+
+  /* ---------- Enregistrement de la demande (Google Sheets + e-mail) ---------- */
+  function payload() {
+    var d = active();
+    return {
+      ref: pendingRef, type: d.label, formule: chosen(d),
+      details: fieldsOf(d).map(function (f) { var v = state.vals[d.id + ':' + f[0]]; return v ? [f[0], f[2] === 'date' ? fmtDate(v) : v] : null; }).filter(Boolean),
+      nom: state.nom, contact: state.contact, rappel: state.rappel,
+      tel: state.rappel === 'Oui' ? state.tel : '', moment: state.rappel === 'Oui' ? state.moment : '',
+      devise: state.devise, precisions: state.details, website: ($('#req-website') || {}).value || ''
+    };
+  }
+  function showErrors(bad) {
+    var err = $('#form-error'), ok = $('#form-ok');
+    ok.textContent = '';
+    err.textContent = bad.indexOf('req-contact') >= 0 && state.contact ? 'Indiquez un e-mail valide ou un numéro de téléphone complet.' :
+      (bad.indexOf('req-tel') >= 0 && state.tel ? 'Indiquez un numéro de téléphone complet, avec l\'indicatif.' : 'Merci de remplir les champs marqués d\'une étoile.');
+    var first = document.getElementById(bad[0]); if (first) { first.focus(); }
+  }
+  function submit() {
+    if (sending) { return; }
+    var bad = validate();
+    if (bad.length) { showErrors(bad); return; }
+    sending = true; render();
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 20000);
+    fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload()), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) { throw new Error('refus'); }
+        sentRef = pendingRef; pendingRef = newRef(); failed = false;
+      })
+      .catch(function () { failed = true; })
+      .then(function () {
+        clearTimeout(timer); sending = false; render();
+        var box = $('#form-sent'); if (box) { box.focus(); }
+      });
+  }
+  /* « Envoyer par WhatsApp » enregistre aussi la demande, sans attendre la réponse. */
+  function recordInBackground() {
+    if (!ENDPOINT || sentRef || failed) { return; }
+    try { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(payload()) }); } catch (e) { /* WhatsApp s'ouvre quand même */ }
   }
 
   root.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (b && b.hasAttribute('data-tab')) { state.tab = b.getAttribute('data-tab'); save(); render(); return; }
     if (b && b.hasAttribute('data-opt')) { state.opts[state.tab] = b.getAttribute('data-opt'); save(); render(); return; }
-    if (b && b.hasAttribute('data-reset')) { state = { tab: state.tab, opts: {}, vals: {}, nom: '', contact: '', devise: 'EUR', details: '' }; save(); render(); return; }
+    if (b && b.hasAttribute('data-reset')) { state = { tab: state.tab, opts: {}, vals: {}, nom: '', contact: '', rappel: 'Non', tel: '', moment: MOMENTS[0], devise: 'EUR', details: '' }; sentRef = ''; failed = false; pendingRef = newRef(); save(); render(); return; }
+    if (b && b.hasAttribute('data-rappel')) { state.rappel = b.getAttribute('data-rappel'); save(); render(); var t = $('#req-tel'); if (t && state.rappel === 'Oui') { t.focus(); } return; }
+    if (b && b.hasAttribute('data-submit')) { submit(); return; }
     var s = e.target.closest('[data-send]');
     if (s) {
       var bad = validate(), err = $('#form-error'), ok = $('#form-ok');
@@ -1232,6 +1315,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         var first = document.getElementById(bad[0]); if (first) { first.focus(); }
       } else {
         err.textContent = '';
+        if (s.getAttribute('data-send') === 'wa') { recordInBackground(); }
         ok.textContent = s.getAttribute('data-send') === 'wa' ? 'WhatsApp s\'ouvre avec votre demande : il ne reste qu\'à appuyer sur Envoyer.' : 'Votre messagerie s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.';
       }
     }
@@ -1241,6 +1325,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     if (!k) { return; }
     var v = e.target.value;
     if (k === '@nom') { state.nom = v; } else if (k === '@contact') { state.contact = v; }
+    else if (k === '@tel') { state.tel = v; } else if (k === '@moment') { state.moment = v; }
     else if (k === '@devise') { state.devise = v; } else if (k === '@details') { state.details = v; }
     else { state.vals[k] = v; }
     if (e.target.type === 'date') {

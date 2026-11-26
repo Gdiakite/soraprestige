@@ -17,10 +17,11 @@ Le site est statique : aucune dépendance, aucune compilation. Toute modificatio
 | `favicon.svg` | Icône de l'onglet |
 | `robots.txt`, `sitemap.xml` | Référencement dans les moteurs de recherche |
 | `CNAME` | Domaine personnalisé pour GitHub Pages (ne pas supprimer) |
+| `google-apps-script/` | Script qui enregistre les demandes dans Google Sheets et envoie l'alerte e-mail, avec son guide d'installation |
 
 ## Modules de la page
 
-- **Formulaire de demande** : huit types de demande (dont Voiture de luxe et Visa), champs obligatoires vérifiés, dates au format calendrier, devise du devis, précisions libres. Il prépare un message et l'ouvre dans WhatsApp ou dans la messagerie du visiteur ; rien n'est envoyé à un serveur. Le brouillon est gardé dans le navigateur du visiteur.
+- **Formulaire de demande** : huit types de demande (dont Voiture de luxe et Visa), champs obligatoires vérifiés, dates au format calendrier, devise du devis, précisions libres. Le client peut demander à être rappelé (numéro et moment préféré). Une fois `ENDPOINT` renseigné, chaque demande est enregistrée dans un Google Sheet servant de tableau de bord, et une alerte e-mail est envoyée (voir [`google-apps-script/LISEZMOI.md`](google-apps-script/LISEZMOI.md)). Le client peut ensuite poursuivre sur WhatsApp. Sans `ENDPOINT`, le formulaire ouvre seulement WhatsApp ou la messagerie du visiteur. Le brouillon est gardé dans le navigateur du visiteur.
 - **Carrousel des univers** (`#univers`) : 9 diapositives (Jets, Yachts, Voitures, Clubs, Personnalités, Événements, Hôtels, Services, Visas) qui défilent horizontalement : flèches, onglets, clavier, doigt ou glisser à la souris. Les liens `#jets`, `#visas`… ouvrent la bonne diapositive.
 - **Destinations** (`#destinations`) : deux bandeaux qui défilent en sens opposés (pause au survol).
 - **Estimateur de vol** (`#estimation`) : distance et durée de vol indicatives entre deux villes de la liste, pour un jet léger, intermédiaire et long-courrier, avec le type conseillé. Le bouton « Demander ce vol » pré-remplit le formulaire.
@@ -35,6 +36,7 @@ Bodoni Moda dessine le trait d'union comme un filet presque invisible en grande 
 ## Réglages
 
 - **WhatsApp et e-mail du formulaire** : constantes `WHATSAPP` et `EMAIL` au début du script, en bas de `index.html`. Les mêmes coordonnées apparaissent dans la section contact, le pied de page, le bouton flottant et les données structurées (`application/ld+json`, dans `<head>`) : les changer partout.
+- **Tableau des demandes et alertes e-mail** : constante `ENDPOINT` au début du script de `index.html` (adresse `/exec` de l'application Google Apps Script). Le script et le guide d'installation sont dans `google-apps-script/`.
 - **Villes proposées** (formulaire et estimateur) : tableau `CITIES` dans le script, avec le nom affiché, la latitude et la longitude.
 - **Vitesses et autonomies de l'estimateur** : tableau `JETS` dans le script.
 
