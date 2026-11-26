@@ -188,3 +188,9 @@ p { margin: 0; }
 @media (max-width: 640px) { .fab { right: 14px; bottom: 14px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Une sans photo (Services, Visas) : grand bloc typographique */
+.hero-type, .hero-photo .frame.hero-type { background: var(--night); color: var(--night-text); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px, 3vw, 44px); }
+.hero-type .n { font: italic 400 clamp(56px, 7vw, 96px)/1 var(--serif); color: var(--bronze-2); }
+.hero-type .big { font: 400 clamp(52px, 6.4vw, 96px)/.95 var(--serif); letter-spacing: -0.02em; }
+.hero-type .big em { color: var(--bronze-2); }
