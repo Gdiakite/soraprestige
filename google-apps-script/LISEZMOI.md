@@ -1,9 +1,11 @@
-# Recevoir les demandes de devis dans Google Sheets
+# Espace privé et alertes e-mail
 
 Une fois installé, chaque demande envoyée depuis le formulaire du site :
 
-1. s'ajoute en haut de l'onglet **Demandes** d'un Google Sheet, qui sert de tableau de bord : nom, contact, type de demande, détails du voyage, rappel souhaité avec le numéro et le moment préféré ;
+1. apparaît dans votre **espace privé** **https://soraprestige.com/espace.html**, protégé par un mot de passe. Vous y trouvez les chiffres du jour, les filtres, la recherche, les boutons Appeler, WhatsApp et E-mail, le statut de chaque demande et vos notes ;
 2. vous envoie un **e-mail d'alerte**. L'objet commence par **[À RAPPELER]** quand le client veut être rappelé. Si le client a laissé un e-mail, « Répondre » lui écrit directement.
+
+Les demandes sont stockées dans un Google Sheet de votre compte, qui sert de base de données. Vous n'avez pas besoin de l'ouvrir : tout se fait dans l'espace privé.
 
 Comptez environ 10 minutes. Tout se fait dans votre compte Google, et c'est gratuit.
 
@@ -17,7 +19,7 @@ Comptez environ 10 minutes. Tout se fait dans votre compte Google, et c'est grat
    - si l'écran « Google n'a pas validé cette application » apparaît : **Paramètres avancés**, puis **Accéder à … (non sécurisé)**. C'est normal pour un script personnel : il n'est utilisé que par vous ;
    - **Autoriser**.
 
-   L'onglet **Demandes** apparaît dans le tableau, avec ses colonnes, les couleurs de statut et les filtres.
+   L'onglet **Demandes** apparaît dans le tableau. Le **mot de passe de votre espace privé** s'affiche dans le « Journal d'exécution » en bas de l'écran ; il vous est aussi envoyé par e-mail. Gardez-le.
 5. **Tester l'e-mail.** Sélectionnez la fonction **testDemande**, puis cliquez sur **Exécuter**. Une ligne de test apparaît dans le tableau et vous recevez l'e-mail. Supprimez ensuite la ligne.
 6. **Mettre en ligne.** Cliquez sur **Déployer**, puis **Nouveau déploiement**. Dans le type (roue dentée), choisissez **Application Web**, puis réglez :
    - Description : `Formulaire du site` ;
@@ -25,19 +27,23 @@ Comptez environ 10 minutes. Tout se fait dans votre compte Google, et c'est grat
    - Qui peut accéder : **Tout le monde**.
 
    Cliquez sur **Déployer** et copiez l'**URL de l'application Web**. Elle se termine par `/exec`.
-7. **Brancher le site.** Dans `index.html`, collez cette adresse dans la constante `ENDPOINT`, au début du script en bas de page :
+7. **Brancher le site.** Collez cette adresse dans la constante `ENDPOINT` de **deux fichiers** : `index.html` (le formulaire) et `espace.html` (l'espace privé).
    ```js
    var ENDPOINT = 'https://script.google.com/macros/s/…/exec';
    ```
-   Publiez le site. Le formulaire affiche alors le bouton **Envoyer ma demande**.
+   Publiez le site. Le formulaire affiche alors le bouton **Envoyer ma demande**, et l'espace privé accepte votre mot de passe.
 
-## Utiliser le tableau de bord
+## Utiliser l'espace privé
 
-- **Statut** : liste déroulante (À traiter, À rappeler, Rappelé, Devis envoyé, Confirmé, Sans suite). La ligne change de couleur selon le statut.
-- **Notes internes** : colonne libre pour vos remarques. Le script n'y touche jamais.
-- **Filtres** : utilisez les flèches de la ligne d'en-tête pour n'afficher, par exemple, que les demandes « À rappeler ».
-- **Sur téléphone** : l'application Google Sheets permet de consulter et de mettre à jour le tableau.
-- **Partager le tableau** avec un collègue : bouton **Partager** de Google Sheets. Les alertes e-mail partent seulement vers `NOTIFY_EMAIL`.
+- **Chiffres en haut** : nombre de demandes à traiter, à rappeler, en cours et confirmées. Cliquez sur un chiffre pour n'afficher que ces demandes.
+- **Statut** : À traiter, À rappeler, Rappelé, Devis envoyé, Confirmé ou Sans suite. Il est enregistré dès que vous le changez. Une demande avec rappel arrive automatiquement en « À rappeler ».
+- **Notes internes** : enregistrées quand vous cliquez en dehors du champ. Le client ne les voit jamais.
+- **Appeler / WhatsApp / E-mail** : ouvrent directement l'appel ou le message, avec la référence de la demande.
+- La page se met à jour toute seule chaque minute. Une session dure 6 heures, puis le mot de passe est redemandé.
+- **Sur téléphone** : ouvrez soraprestige.com/espace.html et ajoutez la page à l'écran d'accueil.
+- **Changer le mot de passe** : bouton « Mot de passe » dans l'espace.
+- **Mot de passe oublié** : dans l'éditeur Apps Script, exécutez la fonction **nouveauMotDePasse**. Un nouveau mot de passe s'affiche et vous est envoyé par e-mail ; l'ancien ne fonctionne plus.
+- Après 8 essais de mot de passe incorrects, la connexion est bloquée 15 minutes.
 
 ## Modifier le script plus tard
 
