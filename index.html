@@ -581,7 +581,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <h3 class="slide-t">Décollez à votre heure, <em>pas à celle des autres.</em></h3>
         <p class="slide-lead">Vous indiquez le trajet et la date, nous trouvons l'appareil adapté et gérons le reste : créneaux, accueil au terminal, transferts au sol et restauration à bord.</p>
         <div class="tags"><span class="tag">Aller simple</span><span class="tag">Aller-retour</span><span class="tag">Multi-étapes</span></div>
-        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="jet">Demander un vol <span>→</span></a><a class="arrow" href="#estimation">Estimer la durée <span>→</span></a></div>
+        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="jet">Demander un vol <span>→</span></a><a class="arrow" href="jets-prives.html">Appareils et trajets <span>→</span></a></div>
       </div>
     </article>
 
@@ -592,7 +592,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <h3 class="slide-t">La mer comme <em>adresse privée.</em></h3>
         <p class="slide-lead">Croisière en famille, séminaire en mer ou réception à quai : nous sélectionnons le bateau, l'équipage et l'itinéraire selon votre programme.</p>
         <ul class="slide-list"><li>Yacht charter avec équipage</li><li>Sortie de pêche</li><li>Croisière à la journée</li><li>Réception à bord</li><li>Chef et activités nautiques</li><li>Tarif selon bateau et saison</li></ul>
-        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="yacht">Réserver un yacht <span>→</span></a></div>
+        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="yacht">Réserver un yacht <span>→</span></a><a class="arrow" href="location-yacht.html">Bateaux et destinations <span>→</span></a></div>
       </div>
     </article>
 
@@ -614,7 +614,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <h3 class="slide-t">La route aussi <em>mérite le meilleur.</em></h3>
         <p class="slide-lead">Berline, SUV, sportive ou van : choisissez le véhicule, avec ou sans chauffeur, pour quelques heures ou plusieurs semaines. Nous le livrons à l'aéroport, à l'hôtel ou à votre adresse.</p>
         <ul class="slide-list"><li>Avec ou sans chauffeur</li><li>Location à l'heure, au jour, à la semaine</li><li>Livraison et reprise sur place</li><li>Modèle précis sur demande</li><li>Chauffeur bilingue</li><li>Assurance et caution précisées au devis</li></ul>
-        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="car">Louer une voiture <span>→</span></a></div>
+        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="car">Louer une voiture <span>→</span></a><a class="arrow" href="voitures-de-luxe.html">Modèles et villes <span>→</span></a></div>
       </div>
     </article>
 
@@ -852,9 +852,9 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       <div><p>Le service sur mesure pour les voyages d'exception entre l'Afrique, l'Europe et le Moyen-Orient.</p></div>
       <nav aria-labelledby="f-services">
         <h2 id="f-services">Services</h2>
-        <a href="#jets">Jets privés</a>
-        <a href="#yachts">Yachts et catamarans</a>
-        <a href="#voitures">Voitures de luxe</a>
+        <a href="jets-prives.html">Jets privés</a>
+        <a href="location-yacht.html">Yachts et catamarans</a>
+        <a href="voitures-de-luxe.html">Voitures de luxe</a>
         <a href="#clubs">Clubs sportifs</a>
         <a href="#vip">Personnalités</a>
         <a href="#evenements">Événements</a>
@@ -1154,6 +1154,22 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
   var pendingRef = newRef();
   try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && typeof saved === 'object') { for (var key in state) { if (saved[key] !== undefined) { state[key] = saved[key]; } } } } catch (e) { /* stockage indisponible */ }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* stockage indisponible */ } }
+
+  /* Liens des pages de service (ex. ./?demande=jet&de=Abidjan&a=Paris#demande) : pré-remplissent le formulaire. */
+  (function prefill() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var t = q.get('demande');
+    if (!t || !defs.some(function (d) { return d.id === t; })) { return; }
+    state.tab = t;
+    var d = defs.filter(function (x) { return x.id === t; })[0];
+    var f = q.get('formule'); if (f && d.options && d.options.indexOf(f) >= 0) { state.opts[t] = f; }
+    function city(v) { var c = findCity(v); return c ? c[0] : v; }
+    var map = { de: ['jet:Départ', city], a: ['jet:Arrivée', city], zone: ['yacht:Zone de navigation'], ville: ['car:Ville de prise en charge', city], vehicule: ['car:Véhicule souhaité'] };
+    Object.keys(map).forEach(function (k) { var v = q.get(k); if (v) { v = v.slice(0, 120); state.vals[map[k][0]] = map[k][1] ? map[k][1](v) : v; } });
+    save();
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* sans effet */ }
+  })();
 
   var root = $('#sora-form');
   if (!root) { return; }
