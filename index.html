@@ -304,6 +304,7 @@ textarea.input:focus { border-color: var(--bronze); box-shadow: none; }
 .stat b { display: block; font: 400 48px/1 var(--serif); color: var(--bronze); }
 .logo-slot { height: 84px; border: 1px dashed var(--muted); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
 blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
+.ref-tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze); }
 
 /* Partenaires */
 .offer { border-top: 1px solid var(--ink); }
@@ -780,16 +781,16 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
   </div>
 </section>
 
-<!-- SECTION MASQUÉE tant que les logos et témoignages ne sont pas renseignés : retirez l'attribut « hidden » pour l'afficher. -->
-<section class="band" aria-labelledby="confiance-titre" hidden>
+<!-- RÉFÉRENCES : missions réelles, sans citation inventée. Ajoutez une citation seulement avec l'accord écrit du client. -->
+<section class="band" id="references" aria-labelledby="confiance-titre">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-    <h2 class="title title--sm" id="confiance-titre">Ils nous font <em>confiance.</em></h2>
-    <div class="items items--4">
-      <div class="logo-slot">[LOGO PARTENAIRE]</div><div class="logo-slot">[LOGO PARTENAIRE]</div><div class="logo-slot">[LOGO PARTENAIRE]</div><div class="logo-slot">[LOGO PARTENAIRE]</div>
+    <div class="reveal" style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+      <p class="kicker"><b>Références</b> Missions réalisées</p>
+      <h2 class="title title--sm" id="confiance-titre">Ils nous ont fait <em>confiance.</em></h2>
     </div>
-    <div class="items">
-      <figure class="item" style="margin: 0"><blockquote>[TÉMOIGNAGE CLIENT : deux ou trois phrases]</blockquote><figcaption class="muted">[Nom, fonction]</figcaption></figure>
-      <figure class="item" style="margin: 0"><blockquote>[TÉMOIGNAGE CLIENT : deux ou trois phrases]</blockquote><figcaption class="muted">[Nom, fonction]</figcaption></figure>
+    <div class="items reveal">
+      <div class="item"><span class="ref-tag">Sport · Nairobi, Kenya</span><h3>Fédération malienne de football (FEMAFOOT)</h3><p>Déplacement de la délégation à Nairobi et organisation d'une soirée.</p></div>
+      <div class="item"><span class="ref-tag">Institution · Russie</span><h3>Gouvernement du Mali</h3><p>Organisation d'un déplacement officiel en Russie.</p></div>
     </div>
   </div>
 </section>
