@@ -543,11 +543,11 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
 <section class="band" id="univers" aria-labelledby="univers-titre">
   <div class="wrap u-head reveal">
     <div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px">
-      <p class="kicker"><b>Nos univers</b> Neuf façons de voyager</p>
+      <p class="kicker"><b>Nos univers</b> Dix façons de voyager</p>
       <h2 class="title" id="univers-titre">Tout le voyage, <em>une seule adresse.</em></h2>
     </div>
     <div class="u-ctrl">
-      <span class="u-count" id="u-count" aria-live="polite">01 / 09</span>
+      <span class="u-count" id="u-count" aria-live="polite">01 / 10</span>
       <button class="u-btn" type="button" id="u-prev" aria-label="Univers précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg></button>
       <button class="u-btn" type="button" id="u-next" aria-label="Univers suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
@@ -563,6 +563,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
       <button class="u-tab" type="button" role="tab" data-slide="6"><b>07</b> Hôtels</button>
       <button class="u-tab" type="button" role="tab" data-slide="7"><b>08</b> Services</button>
       <button class="u-tab" type="button" role="tab" data-slide="8"><b>09</b> Visas</button>
+      <button class="u-tab" type="button" role="tab" data-slide="9"><b>10</b> Sécurité</button>
     </div>
   </div>
 
@@ -709,6 +710,21 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <p class="slide-lead">Nous préparons vos formalités en même temps que le voyage, pour vous, votre entourage ou toute une équipe.</p>
         <ul class="slide-list"><li>Conditions d'entrée vérifiées</li><li>Liste des pièces et relecture</li><li>Rendez-vous consulat</li><li>Visas électroniques</li><li>Visas de groupe</li><li>Suivi de la demande</li></ul>
         <div class="slide-cta"><a class="arrow" href="#demande" data-tab="visa">Préparer mon visa <span>→</span></a><a class="btn btn--gold" href="visas.html">Découvrir <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+
+    <article class="slide" id="securite" aria-label="10 Protection rapprochée">
+      <div class="slide-side night slide-type">
+        <span class="slide-n">10</span>
+        <p class="slide-big">sous <em>protection.</em></p>
+        <p class="muted">Agents autorisés dans chaque pays, véhicules adaptés, discrétion absolue.</p>
+      </div>
+      <div class="slide-body">
+        <p class="kicker"><b>10</b> Protection rapprochée</p>
+        <h3 class="slide-t">Votre sécurité, <em>en toute discrétion.</em></h3>
+        <p class="slide-lead">Gardes du corps, chauffeurs formés à la sécurité et escortes pour personnalités, dirigeants et leur famille, coordonnés avec le reste du voyage.</p>
+        <ul class="slide-list"><li>Garde du corps</li><li>Escorte et véhicule sécurisé</li><li>Sécurité d'événement</li><li>Repérage des lieux</li><li>Protection de la famille</li><li>Accord de confidentialité</li></ul>
+        <div class="slide-cta"><a class="arrow" href="#demande" data-tab="secu">Demander une protection <span>→</span></a><a class="btn btn--gold" href="protection-rapprochee.html">Découvrir <span aria-hidden="true">→</span></a></div>
       </div>
     </article>
 
@@ -866,6 +882,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
         <a href="hotels-villas.html">Hôtels et villas</a>
         <a href="services-conciergerie.html">Services à la carte</a>
         <a href="visas.html">Visas et formalités</a>
+        <a href="protection-rapprochee.html">Protection rapprochée</a>
       </nav>
       <nav aria-labelledby="f-infos">
         <h2 id="f-infos">Informations</h2>
@@ -1145,9 +1162,10 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     { id: 'vip', label: 'Personnalité', fields: [['Destination', 'Ville ou pays', 'text', 1], ['Date de départ', '', 'date', 1], ['Date de retour', '', 'date', 0, 'Date de départ'], ['Personnes', 'Vous et votre entourage', 'number'], ['Services souhaités', 'Jet, sécurité, chauffeur…', 'text']] },
     { id: 'event', label: 'Événement', fields: [["Type d'événement", 'Ex. sommet, concert, mariage', 'text', 1], ['Ville', "Lieu de l'événement", 'text', 1], ['Date de début', '', 'date', 1], ['Date de fin', '', 'date', 0, 'Date de début'], ['Invités à transporter', 'Nombre', 'number']] },
     { id: 'hotel', label: 'Hôtel', options: ['Hôtel', 'Villa ou appartement'], fields: [['Destination', 'Ville ou pays', 'text', 1], ['Arrivée', '', 'date', 1], ['Départ', '', 'date', 0, 'Arrivée'], ['Voyageurs', 'Nombre de personnes', 'number']] },
-    { id: 'visa', label: 'Visa', options: ['Tourisme', 'Affaires', 'Événement ou sport', 'Visite familiale'], fields: [['Nationalité', 'Ex. ivoirienne', 'text', 1], ['Pays de destination', 'Ex. France (Schengen)', 'text', 1], ['Date de départ', '', 'date', 1], ['Date de retour', '', 'date', 0, 'Date de départ'], ['Personnes', 'Nombre de demandeurs', 'number']] }
+    { id: 'visa', label: 'Visa', options: ['Tourisme', 'Affaires', 'Événement ou sport', 'Visite familiale'], fields: [['Nationalité', 'Ex. ivoirienne', 'text', 1], ['Pays de destination', 'Ex. France (Schengen)', 'text', 1], ['Date de départ', '', 'date', 1], ['Date de retour', '', 'date', 0, 'Date de départ'], ['Personnes', 'Nombre de demandeurs', 'number']] },
+    { id: 'secu', label: 'Protection rapprochée', options: ['Garde du corps', 'Escorte et véhicule sécurisé', "Sécurité d'événement"], fields: [['Ville ou pays', 'Ex. Abidjan', 'text', 1], ['Date de début', '', 'date', 1], ['Date de fin', '', 'date', 0, 'Date de début'], ['Personnes à protéger', 'Nombre', 'number'], ['Dispositif souhaité', 'Nombre d\'agents, véhicule, discrétion…', 'text']] }
   ];
-  var places = { 'jet:Départ': 1, 'jet:Arrivée': 1, 'yacht:Zone de navigation': 1, 'car:Ville de prise en charge': 1, 'vip:Destination': 1, 'event:Ville': 1, 'hotel:Destination': 1 };
+  var places = { 'jet:Départ': 1, 'jet:Arrivée': 1, 'yacht:Zone de navigation': 1, 'car:Ville de prise en charge': 1, 'vip:Destination': 1, 'event:Ville': 1, 'hotel:Destination': 1, 'secu:Ville ou pays': 1 };
   var currencies = [['EUR', 'EUR · Euro'], ['USD', 'USD · Dollar américain'], ['GBP', 'GBP · Livre sterling'], ['XOF', 'XOF · Franc CFA (UEMOA)'], ['XAF', 'XAF · Franc CFA (CEMAC)'], ['AED', 'AED · Dirham des Émirats']];
   var MOMENTS = ['Dès que possible', 'Le matin (9 h – 12 h)', "L'après-midi (14 h – 18 h)", 'Le soir (18 h – 20 h)'];
   var state = { tab: 'jet', opts: {}, vals: {}, nom: '', contact: '', rappel: 'Non', tel: '', moment: MOMENTS[0], devise: 'EUR', details: '' };
@@ -1172,7 +1190,7 @@ blockquote { margin: 0; font: italic 400 24px/1.35 var(--serif); }
     var f = q.get('formule'); if (f && d.options && d.options.indexOf(f) >= 0) { state.opts[t] = f; }
     function city(v) { var c = findCity(v); return c ? c[0] : v; }
     var map = { de: ['jet:Départ', city], a: ['jet:Arrivée', city], zone: ['yacht:Zone de navigation'], ville: ['car:Ville de prise en charge', city], vehicule: ['car:Véhicule souhaité'] };
-    var dest = { hotel: 'hotel:Destination', vip: 'vip:Destination', visa: 'visa:Pays de destination', event: 'event:Ville' }[t];
+    var dest = { hotel: 'hotel:Destination', vip: 'vip:Destination', visa: 'visa:Pays de destination', event: 'event:Ville', secu: 'secu:Ville ou pays' }[t];
     if (dest) { map.dest = [dest, t === 'visa' ? null : city]; }
     map.evt = ["event:Type d'événement"];
     Object.keys(map).forEach(function (k) { var v = q.get(k); if (v) { v = v.slice(0, 120); state.vals[map[k][0]] = map[k][1] ? map[k][1](v) : v; } });
